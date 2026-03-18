@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | CANO Crystal — Advanced Tile Adhesives & Epoxy Grout</title>
+  <meta name="description" content="Learn about CANO Crystal — Indian manufacturer of German-engineered tile adhesives, with 10+ manufacturing plants and 300+ trained personnel across India."/>
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png"/>
+  <link rel="manifest" href="assets/images/favicons/site.webmanifest"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+  /* =====================================================
+     BRAND TOKENS  (same as index.html — consistent system)
+  ===================================================== */
+  :root {
+    --teal:       #19b8c9;
+    --teal-dark:  #0f8f9e;
+    --teal-deep:  #0a6b78;
+    --teal-glow:  rgba(25,184,201,0.18);
+    --teal-pale:  rgba(25,184,201,0.07);
+    --navy:       #0e1320;
+    --navy-mid:   #131927;
+    --navy-light: #1c2438;
+    --navy-card:  #182030;
+    --white:      #ffffff;
+    --off-white:  #f2f7f8;
+    --muted:      rgba(255,255,255,0.38);
+    --border:     rgba(255,255,255,0.07);
+    --text-l:     rgba(255,255,255,0.65);
+    --r:          8px;
+    --r-lg:       16px;
+    --spring:     cubic-bezier(0.34,1.56,0.64,1);
+    --ease:       cubic-bezier(0.4,0,0.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;overflow-x:hidden;}
+  body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;cursor:none;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+
+  /* =====================================================  CURSOR */
+  #cd{width:7px;height:7px;background:var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s var(--spring),height .15s var(--spring);}
+  #cr{width:34px;height:34px;border:1.5px solid var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:.55;transition:width .3s var(--spring),height .3s var(--spring),opacity .2s;}
+  body.ch #cd{width:12px;height:12px;background:#0ed2e8;}
+  body.ch #cr{width:52px;height:52px;opacity:.3;background:var(--teal-glow);}
+
+  /* =====================================================  PAGE WIPE */
+  #wipe{position:fixed;inset:0;z-index:99990;background:var(--teal);animation:wipe .9s var(--ease) forwards;}
+  @keyframes wipe{0%{transform:scaleX(1);transform-origin:left;}50%{transform:scaleX(1);transform-origin:left;}100%{transform:scaleX(0);transform-origin:right;}}
+
+  /* =====================================================  PRELOADER */
+  #pre{position:fixed;inset:0;z-index:99980;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .7s,visibility .7s;}
+  #pre.out{opacity:0;visibility:hidden;}
+  .pre-logo{font-family:math;font-size:2.2rem;font-weight:800;letter-spacing:3px;}
+  .pre-logo span{color:var(--teal);}
+  .pre-bar{width:160px;height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+  .pre-fill{height:100%;background:linear-gradient(90deg,var(--teal-dark),var(--teal),#0ed2e8);transform:scaleX(0);transform-origin:left;animation:pf 1.6s var(--ease) forwards;}
+  @keyframes pf{to{transform:scaleX(1);}}
+  .pre-pct{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:600;text-transform:uppercase;}
+
+  /* =====================================================  NAV (identical to index) */
+  #nav{position:fixed;top:0;left:0;right:0;z-index:5000;padding:22px 0;transition:padding .4s var(--ease),background .4s,box-shadow .4s;}
+  #nav.stuck{padding:13px 0;background:rgba(14,19,32,0.95);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border),0 8px 40px rgba(0,0,0,.5);}
+  .nav-w{max-width:1340px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:40px;}
+  .nav-logo img{height:42px;width:auto;transition:transform .3s var(--spring);}
+  .nav-logo:hover img{transform:scale(1.04);}
+  .nav-links{display:flex;align-items:center;gap:2px;flex:1;}
+  .n-link{font-size:13.5px;font-weight:500;color:var(--text-l);padding:8px 15px;border-radius:var(--r);transition:color .25s;position:relative;}
+  .n-link::after{content:'';position:absolute;bottom:4px;left:15px;right:15px;height:1.5px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);}
+  .n-link:hover{color:var(--white);}
+  .n-link:hover::after,.n-link.cur::after{transform:scaleX(1);}
+  .n-link.cur{color:var(--white);}
+  .n-drop{position:relative;}
+  .n-drop-menu{position:absolute;top:calc(100% + 12px);left:0;background:var(--navy-light);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px;min-width:220px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s var(--ease);box-shadow:0 24px 60px rgba(0,0,0,.55);}
+  .n-drop:hover .n-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+  .n-drop-gl{font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--teal);padding:6px 12px 4px;display:block;}
+  .n-drop-menu a{display:block;padding:8px 12px;font-size:13px;color:var(--text-l);border-radius:var(--r);transition:color .2s,background .2s,padding-left .2s;}
+  .n-drop-menu a:hover{color:var(--teal);background:var(--teal-pale);padding-left:18px;}
+  .n-dd{height:1px;background:var(--border);margin:6px 0;}
+  .nav-r{display:flex;align-items:center;gap:14px;margin-left:auto;}
+  .nav-ph{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--teal);transition:color .2s;}
+  .nav-ph:hover{color:#0ed2e8;}
+  .nav-ph i{animation:ringbell 3s ease infinite;}
+  @keyframes ringbell{0%,90%,100%{transform:rotate(0);}92%{transform:rotate(15deg);}94%{transform:rotate(-12deg);}96%{transform:rotate(8deg);}98%{transform:rotate(-5deg);}}
+  .nav-btn{font-family:math;font-size:13px;font-weight:700;background:var(--teal);color:var(--navy);padding:9px 22px;border-radius:var(--r);transition:background .25s,transform .2s,box-shadow .25s;position:relative;overflow:hidden;}
+  .nav-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.15));transform:translateX(-100%);transition:transform .4s var(--ease);}
+  .nav-btn:hover{background:#0ed2e8;transform:translateY(-2px);box-shadow:0 8px 24px rgba(25,184,201,.45);}
+  .nav-btn:hover::before{transform:translateX(0);}
+  #ntog{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+  #ntog span{display:block;width:22px;height:2px;background:var(--white);transition:all .3s;}
+  #ntog.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+  #ntog.open span:nth-child(2){opacity:0;}
+  #ntog.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+  #mobnav{display:none;position:fixed;inset:0;background:var(--navy-mid);z-index:4999;padding:90px 36px 40px;flex-direction:column;gap:4px;overflow-y:auto;}
+  #mobnav.open{display:flex;}
+  .mob-it{font-family:math;font-size:26px;font-weight:800;color:var(--white);padding:14px 0;border-bottom:1px solid var(--border);transition:color .2s,padding-left .2s;}
+  .mob-it:hover{color:var(--teal);padding-left:8px;}
+  .mob-sub{padding:8px 0 0 16px;display:flex;flex-direction:column;gap:4px;}
+  .mob-sub a{font-size:16px;color:var(--text-l);padding:5px 0;transition:color .2s;}
+  .mob-sub a:hover{color:var(--teal);}
+  .mob-ct{margin-top:24px;display:flex;flex-direction:column;gap:12px;}
+  .mob-ct a{font-size:15px;color:var(--teal);display:flex;align-items:center;gap:10px;}
+
+  /* =====================================================  UTILS */
+  .ctr{max-width:1340px;margin:0 auto;padding:0 40px;}
+  .sect{padding:110px 0;}
+  .s-lbl{font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700;color:var(--teal);display:block;margin-bottom:13px;}
+  .s-ttl{font-family:math;font-size:clamp(28px,3.6vw,50px);font-weight:800;line-height:1.07;color:var(--white);}
+  .s-ttl.dk{color:var(--navy);}
+  .s-bod{font-size:15.5px;line-height:1.8;color:var(--text-l);}
+  .s-bod.dk{color:rgba(14,19,32,.62);}
+  /* reveal system */
+  .rv{opacity:0;transform:translateY(44px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+  .rv.rl{transform:translateX(-44px);}
+  .rv.rr{transform:translateX(44px);}
+  .rv.rs{transform:scale(.92);}
+  .rv.in{opacity:1!important;transform:none!important;}
+  /* buttons */
+  .btn-p{font-family:math;font-size:13.5px;font-weight:700;background:var(--teal);color:var(--navy);padding:13px 30px;border-radius:var(--r);display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden;transition:transform .25s var(--spring),box-shadow .25s,background .25s;}
+  .btn-p::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.18));transform:translateX(-100%);transition:transform .5s var(--ease);}
+  .btn-p:hover{background:#0ed2e8;transform:translateY(-3px);box-shadow:0 14px 36px rgba(25,184,201,.5);}
+  .btn-p:hover::after{transform:translateX(0);}
+  .btn-g{font-family:math;font-size:13.5px;font-weight:600;border:1.5px solid rgba(25,184,201,.35);color:var(--teal);padding:12px 26px;border-radius:var(--r);display:inline-flex;align-items:center;gap:8px;transition:border-color .25s,color .25s,transform .25s var(--spring),background .25s;}
+  .btn-g:hover{border-color:var(--teal);color:var(--white);background:rgba(25,184,201,.1);transform:translateY(-3px);}
+
+  /* =====================================================
+     PAGE HERO — unique breadcrumb hero with particles + blob
+  ===================================================== */
+  #ph{
+    min-height:52vh; background:var(--navy);
+    position:relative; overflow:hidden;
+    display:flex; align-items:flex-end;
+    padding-bottom:72px;
+  }
+  #ph-canvas{position:absolute;inset:0;z-index:1;}
+  .ph-dots{position:absolute;inset:0;z-index:2;background-image:radial-gradient(circle,rgba(25,184,201,.15) 1px,transparent 1px);background-size:38px 38px;animation:ddrift 22s linear infinite;}
+  @keyframes ddrift{from{background-position:0 0;}to{background-position:38px 38px;}}
+  /* morphing blob */
+  .ph-blob{
+    position:absolute; z-index:2;
+    right:-160px; top:-80px;
+    width:600px; height:600px;
+    background:radial-gradient(circle at 40% 40%,rgba(25,184,201,.18),transparent 65%);
+    border-radius:60% 40% 55% 45% / 45% 55% 40% 60%;
+    animation:blobMorph 12s ease-in-out infinite alternate;
+  }
+  @keyframes blobMorph{
+    0%  {border-radius:60% 40% 55% 45% / 45% 55% 40% 60%;transform:rotate(0deg) scale(1);}
+    33% {border-radius:40% 60% 45% 55% / 55% 45% 65% 35%;transform:rotate(60deg) scale(1.05);}
+    66% {border-radius:55% 45% 35% 65% / 40% 60% 45% 55%;transform:rotate(120deg) scale(.96);}
+    100%{border-radius:45% 55% 60% 40% / 60% 40% 55% 45%;transform:rotate(180deg) scale(1.03);}
+  }
+  /* floating tile shapes */
+  .ph-tile{
+    position:absolute; z-index:3;
+    border:1px solid rgba(25,184,201,.15);
+    border-radius:var(--r); opacity:.5;
+    animation:tileDrift linear infinite;
+  }
+  @keyframes tileDrift{
+    0%  {transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(-120vh) rotate(360deg);}
+  }
+  .ph-inner{position:relative;z-index:10;width:100%;}
+  .ph-crumb{
+    display:flex;align-items:center;gap:10px;
+    font-size:13px;color:var(--muted);margin-bottom:18px;
+  }
+  .ph-crumb a{color:var(--teal);transition:color .2s;}
+  .ph-crumb a:hover{color:#0ed2e8;}
+  .ph-crumb span{color:var(--border);}
+  .ph-title{
+    font-family:math;
+    font-size:clamp(42px,6vw,88px);
+    font-weight:800; line-height:1.0; color:var(--white);
+    margin-bottom:0;
+  }
+  .ph-title em{
+    font-style:normal;
+    display:inline-block;
+    background:linear-gradient(135deg,var(--teal),#0ed2e8);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+    position:relative;
+  }
+  /* underline draw animation on the accent word */
+  .ph-title em::after{
+    content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--teal),#0ed2e8);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform 1.2s var(--ease) 0.8s;
+  }
+  .ph-title em.drawn::after{transform:scaleX(1);}
+  .ph-sub{font-size:17px;color:var(--text-l);margin-top:18px;max-width:600px;line-height:1.7;}
+  /* bottom border gradient */
+  #ph::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--teal) 30%,#0ed2e8 70%,transparent);}
+
+  /* =====================================================
+     WHO WE ARE — two column + animated image stack
+  ===================================================== */
+  #who{background:var(--off-white);}
+  .who-g{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  .who-imgs{position:relative;padding-bottom:70px;}
+  .who-main{border-radius:var(--r-lg);overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.18);}
+  .who-main img{width:100%;height:400px;object-fit:cover;transition:transform .7s var(--ease);}
+  .who-main:hover img{transform:scale(1.04);}
+  .who-acc{position:absolute;bottom:0;right:-20px;width:52%;border-radius:var(--r-lg);overflow:hidden;border:4px solid var(--off-white);box-shadow:0 20px 50px rgba(0,0,0,.12);}
+  .who-acc img{width:100%;height:195px;object-fit:cover;transition:transform .6s var(--ease);}
+  .who-acc:hover img{transform:scale(1.05);}
+  .who-badge{
+    position:absolute;top:32px;left:-20px;
+    width:82px;height:82px;background:var(--teal);border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 0 0 8px rgba(25,184,201,.15);
+    animation:bpulse 3.5s ease infinite;
+  }
+  @keyframes bpulse{0%,100%{box-shadow:0 0 0 8px rgba(25,184,201,.15);}50%{box-shadow:0 0 0 18px rgba(25,184,201,.05);}}
+  .who-badge-n{font-family:math;font-size:22px;font-weight:800;color:var(--navy);line-height:1;}
+  .who-badge-l{font-size:9px;font-weight:700;color:var(--navy);opacity:.65;text-transform:uppercase;margin-top:2px;text-align:center;}
+  /* content side */
+  .who-feats{display:flex;flex-direction:column;gap:13px;margin:8px 0;}
+  .who-feat{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:15px 18px;background:var(--white);
+    border-radius:var(--r);border-left:3px solid var(--teal);
+    transition:transform .3s var(--spring),box-shadow .3s;
+  }
+  .who-feat:hover{transform:translateX(5px) translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.08);}
+  .who-feat i{color:var(--teal);font-size:14px;margin-top:3px;flex-shrink:0;}
+  .who-feat-t{font-family:math;font-size:14px;font-weight:700;color:var(--navy);}
+  .who-feat-d{font-size:12.5px;color:rgba(14,19,32,.55);margin-top:2px;line-height:1.55;}
+  /* animated cert row */
+  .certs{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
+  .cert-b{
+    display:flex;align-items:center;gap:7px;
+    background:var(--white);border:1px solid rgba(25,184,201,.18);
+    padding:7px 14px;border-radius:var(--r);
+    font-size:12px;font-weight:600;color:var(--navy);
+    transition:transform .25s var(--spring),box-shadow .25s;
+    position:relative;overflow:hidden;
+  }
+  /* shimmer sweep on cert badges */
+  .cert-b::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(25,184,201,.18),transparent);animation:certShimmer 3s ease infinite;}
+  @keyframes certShimmer{0%{left:-100%;}100%{left:200%;}}
+  .cert-b:nth-child(2)::after{animation-delay:.6s;}
+  .cert-b:nth-child(3)::after{animation-delay:1.2s;}
+  .cert-b:nth-child(4)::after{animation-delay:1.8s;}
+  .cert-b:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(25,184,201,.15);}
+  .cert-b i{color:var(--teal);}
+
+  /* =====================================================
+     MISSION & VISION — diagonal split cards
+  ===================================================== */
+  #mv{background:var(--navy-mid);position:relative;overflow:hidden;}
+  /* animated teal lines in background */
+  .mv-lines{position:absolute;inset:0;z-index:0;overflow:hidden;}
+  .mv-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(25,184,201,.12),transparent);animation:lineScan linear infinite;}
+  @keyframes lineScan{from{transform:translateX(-100%);}to{transform:translateX(200%);};}
+  .mv-g{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;z-index:1;}
+  /* left card */
+  .mv-card{
+    padding:70px 56px;
+    position:relative; overflow:hidden;
+    transition:background .4s;
+  }
+  .mv-card.left{background:rgba(25,184,201,.06);border-right:1px solid rgba(25,184,201,.1);}
+  .mv-card.right{background:rgba(25,184,201,.03);}
+  .mv-card:hover{background:rgba(25,184,201,.1);}
+  /* big decorative number */
+  .mv-num{
+    position:absolute;top:20px;right:28px;
+    font-family:math;
+    font-size:120px;font-weight:800;
+    color:rgba(25,184,201,.06);
+    line-height:1;pointer-events:none;
+    transition:color .4s;
+  }
+  .mv-card:hover .mv-num{color:rgba(25,184,201,.1);}
+  .mv-icon{
+    width:56px;height:56px;background:rgba(25,184,201,.12);
+    border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;
+    color:var(--teal);font-size:22px;margin-bottom:28px;
+    transition:background .3s,transform .3s var(--spring);
+  }
+  .mv-card:hover .mv-icon{background:var(--teal);color:var(--navy);transform:rotate(-5deg) scale(1.08);}
+  .mv-ttl{font-family:math;font-size:clamp(24px,3vw,38px);font-weight:800;color:var(--white);margin-bottom:20px;line-height:1.1;}
+  .mv-p{font-size:15px;color:var(--text-l);line-height:1.8;margin-bottom:16px;}
+  .mv-bullets{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+  .mv-bullet{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--text-l);}
+  .mv-bullet::before{content:'›';color:var(--teal);font-size:16px;flex-shrink:0;margin-top:-1px;}
+
+  /* =====================================================
+     COMPANY TIMELINE — horizontal scroll
+  ===================================================== */
+  #timeline{background:var(--navy);padding:110px 0 80px;}
+  .tl-head{text-align:center;margin-bottom:72px;}
+  .tl-head .s-bod{margin:14px auto 0;text-align:center;}
+  .tl-track-wrap{position:relative;overflow:hidden;padding:20px 0 60px;}
+  /* the horizontal line */
+  .tl-line{position:absolute;top:36px;left:60px;right:60px;height:2px;background:var(--border);z-index:0;}
+  .tl-line-fill{height:100%;background:linear-gradient(90deg,var(--teal-dark),var(--teal),#0ed2e8);width:0;transition:width 2s var(--ease);}
+  .tl-line-fill.run{width:100%;}
+  .tl-events{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;z-index:1;padding:0 60px;}
+  .tl-ev{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;}
+  /* dot */
+  .tl-dot{
+    width:14px;height:14px;border-radius:50%;
+    background:var(--navy-light);border:2px solid var(--teal);
+    margin-bottom:24px;position:relative;z-index:2;
+    transition:all .35s var(--spring);
+  }
+  .tl-ev:hover .tl-dot{
+    background:var(--teal);
+    box-shadow:0 0 0 8px rgba(25,184,201,.15);
+    transform:scale(1.3);
+  }
+  /* alternating up/down */
+  .tl-ev:nth-child(even) .tl-content{order:-1;margin-bottom:24px;margin-top:0;}
+  .tl-ev:nth-child(even) .tl-dot{margin-bottom:0;margin-top:24px;}
+  .tl-content{margin-top:0;}
+  .tl-year{font-family:math;font-size:13px;font-weight:800;color:var(--teal);margin-bottom:8px;letter-spacing:1px;}
+  .tl-ev-ttl{font-family:math;font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.2;}
+  .tl-ev-d{font-size:12px;color:var(--muted);line-height:1.6;}
+
+  /* =====================================================
+     CORE VALUES — 6 flip cards
+  ===================================================== */
+  #values{background:var(--off-white);}
+  .val-head{text-align:center;margin-bottom:64px;}
+  .val-head .s-bod{margin:14px auto 0;text-align:center;}
+  .val-g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .val-card{height:260px;perspective:1000px;cursor:pointer;}
+  .val-inner{
+    position:relative;width:100%;height:100%;
+    transition:transform .65s cubic-bezier(.4,0,.2,1);
+    transform-style:preserve-3d;
+  }
+  .val-card:hover .val-inner{transform:rotateY(180deg);}
+  .val-front,.val-back{
+    position:absolute;inset:0;
+    border-radius:var(--r-lg);
+    backface-visibility:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;
+  }
+  .val-front{
+    background:var(--white);
+    border:1px solid rgba(25,184,201,.1);
+    text-align:center;
+    transition:box-shadow .35s;
+  }
+  .val-card:hover .val-front{box-shadow:0 20px 50px rgba(25,184,201,.12);}
+  .val-front-ico{
+    width:60px;height:60px;border-radius:50%;
+    background:rgba(25,184,201,.1);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--teal);font-size:22px;margin-bottom:18px;
+    transition:transform .3s var(--spring);
+  }
+  .val-card:hover .val-front-ico{transform:scale(1.1);}
+  .val-front-t{font-family:math;font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+  .val-front-s{font-size:12.5px;color:rgba(14,19,32,.5);}
+  .val-back{
+    background:var(--teal);
+    transform:rotateY(180deg);
+    text-align:center;
+  }
+  .val-back-ttl{font-family:math;font-size:16px;font-weight:800;color:var(--navy);margin-bottom:14px;}
+  .val-back-d{font-size:13px;color:rgba(14,19,32,.72);line-height:1.7;}
+
+  /* =====================================================
+     NUMBERS (big typographic stats)
+  ===================================================== */
+  #numbers{
+    background:var(--navy-mid);
+    padding:100px 0;
+    position:relative;overflow:hidden;
+  }
+  .num-bg-text{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    font-family:math;
+    font-size:clamp(80px,14vw,200px);font-weight:800;
+    color:rgba(25,184,201,.04);white-space:nowrap;
+    letter-spacing:8px;pointer-events:none;user-select:none;
+  }
+  .num-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;position:relative;z-index:1;}
+  .num-box{
+    text-align:center;padding:48px 24px;
+    background:rgba(25,184,201,.03);
+    border:1px solid var(--border);
+    transition:background .3s,border-color .3s,transform .35s var(--spring);
+    position:relative;overflow:hidden;
+  }
+  .num-box::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--teal),transparent);transform:scaleX(0);transform-origin:center;transition:transform .4s var(--ease);}
+  .num-box:hover{background:rgba(25,184,201,.08);border-color:rgba(25,184,201,.25);transform:translateY(-6px);}
+  .num-box:hover::before{transform:scaleX(1);}
+  .num-ico{font-size:20px;color:var(--teal);opacity:.5;margin-bottom:14px;}
+  .num-val{
+    font-family:math;
+    font-size:clamp(44px,5vw,68px);font-weight:800;
+    color:var(--teal);line-height:1;
+  }
+  .num-suf{font-size:clamp(28px,3vw,42px);}
+  .num-lbl{font-size:13px;font-weight:600;color:var(--muted);margin-top:10px;text-transform:uppercase;letter-spacing:.5px;}
+
+  /* =====================================================
+     INDIA COVERAGE MAP (SVG with pulse dots)
+  ===================================================== */
+  #coverage{background:var(--navy);position:relative;overflow:hidden;}
+  .cov-g{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+  .cov-content{display:flex;flex-direction:column;gap:24px;}
+  .cov-map-wrap{position:relative;}
+  /* simple animated India silhouette using SVG */
+  .cov-svg{width:100%;max-width:460px;filter:drop-shadow(0 0 40px rgba(25,184,201,.12));}
+  .cov-zone{fill:rgba(25,184,201,.08);stroke:rgba(25,184,201,.25);stroke-width:1;transition:fill .3s;}
+  .cov-zone:hover{fill:rgba(25,184,201,.18);}
+  /* pulse dots on map */
+  .map-dot{position:absolute;}
+  .map-dot-ring{
+    width:12px;height:12px;border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(25,184,201,.5);
+    animation:dotPing 2.5s ease infinite;
+  }
+  @keyframes dotPing{0%{box-shadow:0 0 0 0 rgba(25,184,201,.6);}70%{box-shadow:0 0 0 16px rgba(25,184,201,0);}100%{box-shadow:0 0 0 0 rgba(25,184,201,0);}}
+  .map-dot:nth-child(2) .map-dot-ring{animation-delay:.5s;}
+  .map-dot:nth-child(3) .map-dot-ring{animation-delay:1s;}
+  .map-dot:nth-child(4) .map-dot-ring{animation-delay:1.5s;}
+  .map-dot:nth-child(5) .map-dot-ring{animation-delay:2s;}
+  /* coverage feature list */
+  .cov-items{display:flex;flex-direction:column;gap:14px;}
+  .cov-item{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 18px;
+    background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:var(--r);
+    transition:all .3s var(--spring);
+  }
+  .cov-item:hover{background:rgba(25,184,201,.07);border-color:rgba(25,184,201,.22);transform:translateX(6px);}
+  .cov-item-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex-shrink:0;animation:dotPing 2.5s ease infinite;}
+  .cov-item:nth-child(2) .cov-item-dot{animation-delay:.4s;}
+  .cov-item:nth-child(3) .cov-item-dot{animation-delay:.8s;}
+  .cov-item:nth-child(4) .cov-item-dot{animation-delay:1.2s;}
+  .cov-item-t{font-family:math;font-size:14px;font-weight:700;color:var(--white);}
+  .cov-item-d{font-size:12px;color:var(--muted);margin-top:2px;}
+
+  /* =====================================================
+     WHY DIFFERENT — comparison table
+  ===================================================== */
+  #compare{background:var(--off-white);}
+  .cmp-head{text-align:center;margin-bottom:60px;}
+  .cmp-head .s-bod{margin:14px auto 0;text-align:center;}
+  .cmp-table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:var(--r-lg);}
+  .cmp-table thead tr{background:var(--navy);}
+  .cmp-table thead th{
+    padding:20px 28px;text-align:left;
+    font-family:math;font-size:14px;font-weight:700;color:var(--white);
+  }
+  .cmp-table thead th:first-child{color:var(--teal);}
+  .cmp-table thead th.hl{background:var(--teal);color:var(--navy);}
+  .cmp-table tbody tr{border-bottom:1px solid rgba(25,184,201,.08);transition:background .2s;}
+  .cmp-table tbody tr:hover{background:rgba(25,184,201,.04);}
+  .cmp-table tbody tr:last-child{border-bottom:none;}
+  .cmp-table td{padding:16px 28px;font-size:14px;color:rgba(14,19,32,.7);}
+  .cmp-table td:first-child{font-weight:600;color:var(--navy);}
+  .cmp-table td.hl{background:rgba(25,184,201,.06);}
+  .cmp-yes{color:var(--teal);font-weight:700;font-size:15px;}
+  .cmp-no{color:#e74c3c;font-weight:700;font-size:15px;}
+  /* alternating rows */
+  .cmp-table tbody tr:nth-child(even){background:rgba(25,184,201,.03);}
+  .cmp-table tbody tr:nth-child(even):hover{background:rgba(25,184,201,.06);}
+
+  /* =====================================================
+     TEAM CTA
+  ===================================================== */
+  #join{
+    background:var(--navy);
+    padding:100px 0;position:relative;overflow:hidden;
+  }
+  .join-rings .jr{
+    position:absolute;border-radius:50%;
+    border:1px solid rgba(25,184,201,.07);
+    top:50%;left:50%;transform:translate(-50%,-50%);
+    animation:jring 8s linear infinite;
+  }
+  .join-rings .jr:nth-child(2){animation-delay:-2.7s;}
+  .join-rings .jr:nth-child(3){animation-delay:-5.3s;}
+  @keyframes jring{0%{width:80px;height:80px;opacity:.6;}100%{width:1100px;height:1100px;opacity:0;}}
+  .join-inner{position:relative;z-index:1;text-align:center;max-width:680px;margin:0 auto;}
+  .join-inner .s-ttl{font-size:clamp(28px,4vw,50px);margin:12px 0 20px;}
+  .join-inner .s-bod{margin:0 auto 38px;text-align:center;}
+  .join-acts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .join-contacts{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;margin-top:44px;padding-top:36px;border-top:1px solid var(--border);}
+  .jc{display:flex;align-items:center;gap:10px;}
+  .jc i{color:var(--teal);}
+  .jc span{font-size:13.5px;color:var(--text-l);}
+  .jc a{font-size:13.5px;color:var(--white);font-weight:500;transition:color .2s;}
+  .jc a:hover{color:var(--teal);}
+  .btn-w{font-family:math;font-size:13.5px;font-weight:700;background:var(--white);color:var(--navy);padding:13px 30px;border-radius:var(--r);display:inline-flex;align-items:center;gap:8px;transition:transform .25s var(--spring),box-shadow .25s,background .25s;}
+  .btn-w:hover{background:var(--off-white);transform:translateY(-3px);box-shadow:0 14px 36px rgba(255,255,255,.12);}
+
+  /* =====================================================
+     FOOTER (identical to index)
+  ===================================================== */
+  footer{background:#080d18;padding:78px 0 0;}
+  .ft-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid var(--border);}
+  .ft-brand img{height:38px;margin-bottom:18px;}
+  .ft-desc{font-size:13.5px;color:rgba(255,255,255,.35);line-height:1.78;max-width:280px;margin-bottom:22px;}
+  .ft-socs{display:flex;gap:9px;}
+  .fsoc{width:35px;height:35px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12.5px;color:rgba(255,255,255,.45);transition:all .3s var(--spring);}
+  .fsoc:hover{background:var(--teal);border-color:var(--teal);color:var(--navy);transform:translateY(-3px) scale(1.1);}
+  .ft-ct{font-family:math;font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:18px;}
+  .ft-lks{display:flex;flex-direction:column;gap:9px;}
+  .ft-lks a{font-size:12.5px;color:rgba(255,255,255,.38);display:flex;align-items:center;gap:6px;transition:color .2s,padding-left .2s;}
+  .ft-lks a::before{content:'›';color:var(--teal);font-size:14px;flex-shrink:0;}
+  .ft-lks a:hover{color:var(--teal);padding-left:4px;}
+  .ft-ci{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:12px;line-height:1.55;}
+  .ft-ci i{color:var(--teal);margin-top:2px;flex-shrink:0;}
+  .ft-bot{display:flex;justify-content:space-between;align-items:center;padding:22px 0;flex-wrap:wrap;gap:10px;}
+  .ft-copy{font-size:12.5px;color:rgba(255,255,255,.2);}
+  .ft-bl{display:flex;gap:18px;}
+  .ft-bl a{font-size:12.5px;color:rgba(255,255,255,.2);transition:color .2s;}
+  .ft-bl a:hover{color:var(--teal);}
+
+  /* =====================================================  FABS */
+  .fabs{position:fixed;bottom:30px;right:28px;z-index:2000;display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+  .fab{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 6px 22px rgba(0,0,0,.35);transition:transform .3s var(--spring),box-shadow .3s;cursor:pointer;}
+  .fab:hover{transform:scale(1.13) translateY(-2px);}
+  .fab-wa{background:#25D366;color:white;}
+  .fab-top{background:var(--teal);color:var(--navy);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--spring);}
+  .fab-top.vis{opacity:1;pointer-events:all;}
+
+  /* =====================================================  RESPONSIVE */
+  @media(max-width:900px){
+    .who-g,.mv-g,.cov-g{grid-template-columns:1fr;}
+    .who-acc{right:0;}
+    .mv-card{padding:48px 32px;}
+    .val-g{grid-template-columns:1fr 1fr;}
+    .num-g{grid-template-columns:1fr 1fr;}
+    .tl-events{grid-template-columns:1fr 1fr;gap:32px;}
+    .tl-line{display:none;}
+    .tl-ev:nth-child(even) .tl-content{order:0;margin-bottom:0;}
+    .tl-ev:nth-child(even) .tl-dot{margin-top:0;margin-bottom:24px;}
+    .ft-g{grid-template-columns:1fr 1fr;gap:36px;}
+  }
+  @media(max-width:640px){
+    .ctr{padding:0 20px;}
+    .nav-w{padding:0 20px;}
+    .nav-links,.nav-r .nav-ph,.nav-r .nav-btn{display:none;}
+    #ntog{display:flex;}
+    .sect{padding:80px 0;}
+    .val-g{grid-template-columns:1fr;}
+    .num-g{grid-template-columns:1fr 1fr;}
+    .tl-events{grid-template-columns:1fr;}
+    .ft-g{grid-template-columns:1fr;}
+    .cmp-table td,.cmp-table th{padding:12px 14px;font-size:12px;}
+  }
+  </style>
+</head>
+<body>
+
+<div id="wipe"></div>
+<div id="cd"></div>
+<div id="cr"></div>
+
+<!-- Preloader -->
+<div id="pre">
+  <div class="pre-logo">CANO <span>Crystal</span></div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+  <div class="pre-pct" id="preN">0%</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-w">
+    <a class="nav-logo" href="index.html"><img src="assets/images/resources/logo-2.png" alt="CANO Crystal"/></a>
+    <ul class="nav-links">
+      <li><a class="n-link" href="index.html">Home</a></li>
+      <li><a class="n-link cur" href="about.html">About</a></li>
+      <li class="n-drop">
+        <a class="n-link" href="Tile-Adhesives-and-Grouts.html">Products <i class="fa fa-angle-down" style="font-size:9px;margin-left:2px;"></i></a>
+        <div class="n-drop-menu">
+          <span class="n-drop-gl">Tile Adhesives</span>
+          <a href="CT-333.html">CT-333 — Tile Super Adhesive</a>
+          <a href="CVT-444.html">CVT-444 — Anti-Skid Adhesive</a>
+          <a href="IWT-666.html">IWT-666 — High Performance</a>
+          <a href="VT-777.html">VT-777 — Waterproof Adhesive</a>
+          <a href="EWT-888.html">EWT-888 — Heavy Duty</a>
+          <div class="n-dd"></div>
+          <span class="n-drop-gl">Specialty</span>
+          <a href="epoxy-grout.html">Epoxy Grout System</a>
+        </div>
+      </li>
+      <li><a class="n-link" href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="nav-ph" href="tel:+919520899699"><i class="fa fa-phone"></i> +91 95208 99699</a>
+      <a class="nav-btn" href="contact.html">Get a Quote</a>
+    </div>
+    <button id="ntog" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div id="mobnav">
+  <button style="position:absolute;top:20px;right:24px;background:none;border:none;color:var(--white);font-size:28px;cursor:pointer;" onclick="toggleMob()">&#10005;</button>
+  <a class="mob-it" href="index.html">Home</a>
+  <a class="mob-it" href="about.html">About</a>
+  <a class="mob-it" href="Tile-Adhesives-and-Grouts.html">Products</a>
+  <div class="mob-sub">
+    <a href="CT-333.html">CT-333</a><a href="CVT-444.html">CVT-444</a>
+    <a href="IWT-666.html">IWT-666</a><a href="VT-777.html">VT-777</a>
+    <a href="EWT-888.html">EWT-888</a><a href="epoxy-grout.html">Epoxy Grout</a>
+  </div>
+  <a class="mob-it" href="contact.html">Contact</a>
+  <div class="mob-ct">
+    <a href="tel:+919520899699"><i class="fa fa-phone"></i>+91 95208 99699</a>
+    <a href="mailto:Info@canocrystal.com"><i class="fa fa-envelope"></i>Info@canocrystal.com</a>
+    <a href="https://wa.me/919520899699"><i class="fab fa-whatsapp"></i>WhatsApp Us</a>
+  </div>
+</div>
+
+<!-- ===== PAGE HERO ===== -->
+<section id="ph">
+  <canvas id="ph-canvas"></canvas>
+  <div class="ph-dots"></div>
+  <div class="ph-blob"></div>
+  <!-- floating tiles -->
+  <div class="ph-tile" style="width:40px;height:40px;left:12%;bottom:-40px;animation-duration:18s;animation-delay:0s;"></div>
+  <div class="ph-tile" style="width:24px;height:24px;left:28%;bottom:-24px;animation-duration:14s;animation-delay:3s;"></div>
+  <div class="ph-tile" style="width:56px;height:56px;left:55%;bottom:-56px;animation-duration:22s;animation-delay:1s;"></div>
+  <div class="ph-tile" style="width:32px;height:32px;left:72%;bottom:-32px;animation-duration:16s;animation-delay:5s;"></div>
+  <div class="ph-tile" style="width:18px;height:18px;left:85%;bottom:-18px;animation-duration:12s;animation-delay:2s;"></div>
+  <div class="ctr ph-inner">
+    <div class="ph-crumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span style="color:var(--teal);font-weight:600;">About Us</span>
+    </div>
+    <h1 class="ph-title" id="phTitle">
+      Building India.<br/>One Bond <em id="phAccent">at a Time.</em>
+    </h1>
+    <p class="ph-sub rv" id="phSub">
+      CANO Crystal Private Limited — crafting high-performance tile adhesives powered by German polymer science, manufactured across India, and trusted by builders who refuse to compromise.
+    </p>
+  </div>
+</section>
+
+<!-- ===== WHO WE ARE ===== -->
+<section id="who" class="sect">
+  <div class="ctr">
+    <div class="who-g">
+      <div class="who-imgs rv rl">
+        <div class="who-main"><img src="assets/images/client-data/Tile-Grout.jpeg" alt="CANO Crystal tile installation"/></div>
+        <div class="who-acc"><img src="assets/images/about/about-v3-img1.jpg" alt="Manufacturing plant"/></div>
+        <div class="who-badge"><div class="who-badge-n">10+</div><div class="who-badge-l">Plants Across India</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div class="rv rr">
+          <span class="s-lbl">Who We Are</span>
+          <h2 class="s-ttl dk">Precision Chemistry for Modern Construction</h2>
+        </div>
+        <p class="s-bod dk rv rr">
+          CANO Crystal Private Limited was established with a singular conviction: that Indian construction deserves world-class adhesive technology. Backed by German polymer engineering and operated by a team of material scientists and field engineers, our CANO BOND product range has become the professional's choice for tile fixing across the country.
+        </p>
+        <p class="s-bod dk rv rr" style="margin-top:-12px;">
+          We operate 10+ manufacturing facilities strategically located for nationwide reach, supported by 300+ trained field personnel who provide on-site applicator training and technical guidance. From a 200 sqft residential bathroom to a 22-floor exterior granite facade — every CANO Bond installation is backed by the full weight of our technical knowledge.
+        </p>
+        <div class="who-feats">
+          <div class="who-feat rv"><i class="fa fa-flask"></i><div><div class="who-feat-t">German Polymer Technology</div><div class="who-feat-d">Polymer-modified formulations developed with European R&D partners for superior bond strength, flexibility, and long-term durability in all conditions.</div></div></div>
+          <div class="who-feat rv"><i class="fa fa-industry"></i><div><div class="who-feat-t">10+ Manufacturing Plants</div><div class="who-feat-d">Strategically distributed production facilities ensuring consistent product quality and rapid delivery to job sites across all major Indian states.</div></div></div>
+          <div class="who-feat rv"><i class="fa fa-hard-hat"></i><div><div class="who-feat-t">300+ Trained Field Personnel</div><div class="who-feat-d">Dedicated technical representatives providing hands-on applicator training, product selection guidance, and project troubleshooting at no charge.</div></div></div>
+        </div>
+        <div class="certs rv">
+          <div class="cert-b"><i class="fa fa-certificate"></i>ISO Certified</div>
+          <div class="cert-b"><i class="fa fa-shield-alt"></i>BIS Compliant</div>
+          <div class="cert-b"><i class="fa fa-award"></i>German Tech</div>
+          <div class="cert-b"><i class="fa fa-leaf"></i>Eco-Friendly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISSION & VISION ===== -->
+<section id="mv">
+  <div class="mv-lines">
+    <div class="mv-line" style="top:20%;animation-duration:12s;width:200%;"></div>
+    <div class="mv-line" style="top:50%;animation-duration:18s;animation-delay:-6s;width:200%;"></div>
+    <div class="mv-line" style="top:78%;animation-duration:15s;animation-delay:-3s;width:200%;"></div>
+  </div>
+  <div class="mv-g">
+    <div class="mv-card left rv rl">
+      <div class="mv-num">01</div>
+      <div class="mv-icon"><i class="fa fa-bullseye"></i></div>
+      <h2 class="mv-ttl">Our Mission</h2>
+      <p class="mv-p">To manufacture reliable, high-performance tile adhesive solutions that deliver consistent bonding strength, application ease, and long-term durability across all construction environments.</p>
+      <p class="mv-p">At CANO Crystal, mission is driven by engineering precision and material science. We focus on developing polymer-modified adhesives that meet the practical needs of installers, builders, and engineers — ensuring dependable performance in dry, wet, interior, and exterior applications.</p>
+      <div class="mv-bullets">
+        <div class="mv-bullet">Consistent batch-to-batch quality through ISO-certified production</div>
+        <div class="mv-bullet">Technical formulations validated for Indian climate conditions</div>
+        <div class="mv-bullet">Accessible to contractors of every scale, backed by field support</div>
+      </div>
+    </div>
+    <div class="mv-card right rv rr">
+      <div class="mv-num">02</div>
+      <div class="mv-icon"><i class="fa fa-eye"></i></div>
+      <h2 class="mv-ttl">Our Vision</h2>
+      <p class="mv-p">To become a trusted name in tile fixing solutions by setting new benchmarks in quality, performance, and application reliability — recognized across India as the engineer's adhesive of choice.</p>
+      <p class="mv-p">We envision CANO Crystal as a brand defined by technical integrity and product consistency — supporting modern construction through innovation, responsible manufacturing, and solutions designed for evolving architectural demands like large-format slabs, exterior cladding, and zero-maintenance finishes.</p>
+      <div class="mv-bullets">
+        <div class="mv-bullet">Expand manufacturing capacity to serve every major Indian state</div>
+        <div class="mv-bullet">Develop next-generation adhesives for ultra-large format surfaces</div>
+        <div class="mv-bullet">Build India's largest applicator-training network in construction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPANY TIMELINE ===== -->
+<section id="timeline">
+  <div class="ctr">
+    <div class="tl-head">
+      <span class="s-lbl rv">Our Journey</span>
+      <h2 class="s-ttl rv">The CANO Crystal Story</h2>
+      <p class="s-bod rv">From a single manufacturing facility to a pan-India adhesive system — built on chemistry, trust, and the belief that every bond matters.</p>
+    </div>
+    <div class="tl-track-wrap rv rs">
+      <div class="tl-line"><div class="tl-line-fill" id="tlFill"></div></div>
+      <div class="tl-events">
+        <div class="tl-ev">
+          <div class="tl-content">
+            <div class="tl-year">Founded</div>
+            <div class="tl-ev-ttl">CANO Crystal Established</div>
+            <div class="tl-ev-d">Company incorporated in Noida, UP with a vision to bring German polymer adhesive technology to Indian construction.</div>
+          </div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-ev">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-year">First Products</div>
+            <div class="tl-ev-ttl">CT-333 &amp; CVT-444 Launch</div>
+            <div class="tl-ev-d">Our flagship tile adhesives enter the market, immediately adopted by professional contractors for superior performance versus cement-sand mortar.</div>
+          </div>
+        </div>
+        <div class="tl-ev">
+          <div class="tl-content">
+            <div class="tl-year">Expansion</div>
+            <div class="tl-ev-ttl">Range Extended to 5 Products</div>
+            <div class="tl-ev-d">IWT-666, VT-777, and EWT-888 launched to cover wet zones, water bodies, and heavy-duty exterior applications including high-rise facades.</div>
+          </div>
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-ev">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-year">Scale-Up</div>
+            <div class="tl-ev-ttl">10+ Plants Operational</div>
+            <div class="tl-ev-d">Manufacturing network grows to 10+ strategically located plants and 300+ trained field personnel, enabling pan-India technical support.</div>
+          </div>
+        </div>
+        <div class="tl-ev">
+          <div class="tl-content">
+            <div class="tl-year">Today</div>
+            <div class="tl-ev-ttl">10,000+ Professionals Served</div>
+            <div class="tl-ev-d">CANO Bond trusted on 50,000+ projects — from compact apartments to 22-floor granite cladding — with Epoxy Grout now part of the full system.</div>
+          </div>
+          <div class="tl-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CORE VALUES ===== -->
+<section id="values" class="sect">
+  <div class="ctr">
+    <div class="val-head">
+      <span class="s-lbl rv">What Drives Us</span>
+      <h2 class="s-ttl dk rv">Our Core Values</h2>
+      <p class="s-bod dk rv">These six principles define how we design every product, train every technician, and support every project. Hover to explore.</p>
+    </div>
+    <div class="val-g">
+      <div class="val-card rv rs">
+        <div class="val-inner">
+          <div class="val-front"><div class="val-front-ico"><i class="fa fa-microscope"></i></div><div class="val-front-t">Engineering Excellence</div><div class="val-front-s">Hover to explore</div></div>
+          <div class="val-back"><div class="val-back-ttl">Engineering Excellence</div><div class="val-back-d">Every formulation is developed with precise polymer chemistry, tested for tensile adhesion, slip resistance, and open time before production. We engineer to exceed standards, not just meet them.</div></div>
+        </div>
+      </div>
+      <div class="val-card rv rs">
+        <div class="val-inner">
+          <div class="val-front"><div class="val-front-ico"><i class="fa fa-check-double"></i></div><div class="val-front-t">Consistent Quality</div><div class="val-front-s">Hover to explore</div></div>
+          <div class="val-back"><div class="val-back-ttl">Consistent Quality</div><div class="val-back-d">ISO-certified production and rigorous batch testing means every bag of CANO Bond performs identically whether purchased in Delhi or Kerala. Zero batch-to-batch variance — the professional's expectation met, always.</div></div>
+        </div>
+      </div>
+      <div class="val-card rv rs">
+        <div class="val-inner">
+          <div class="val-front"><div class="val-front-ico"><i class="fa fa-handshake"></i></div><div class="val-front-t">Contractor First</div><div class="val-front-s">Hover to explore</div></div>
+          <div class="val-back"><div class="val-back-ttl">Contractor First</div><div class="val-back-d">We design for the person holding the trowel. Extended open time, easy mixing ratios, and forgiving workability mean our products work in real-world site conditions — not just laboratory benchmarks.</div></div>
+        </div>
+      </div>
+      <div class="val-card rv rs">
+        <div class="val-inner">
+          <div class="val-front"><div class="val-front-ico"><i class="fa fa-shield-alt"></i></div><div class="val-front-t">Technical Integrity</div><div class="val-front-s">Hover to explore</div></div>
+          <div class="val-back"><div class="val-back-ttl">Technical Integrity</div><div class="val-back-d">We never oversell capabilities. If a project needs EWT-888, we say so — even if CT-333 is more profitable to recommend. Our technical team's advice is impartial and grounded in structural reality.</div></div>
+        </div>
+      </div>
+      <div class="val-card rv rs">
+        <div class="val-inner">
+          <div class="val-front"><div class="val-front-ico"><i class="fa fa-leaf"></i></div><div class="val-front-t">Responsible Manufacturing</div><div class="val-front-s">Hover to explore</div></div>
+          <div class="val-back"><div class="val-back-ttl">Responsible Manufacturing</div><div class="val-back-d">Our plants are designed to minimize waste, reduce emissions, and use water responsibly. Eco-conscious formulations mean lower VOC content and safer working conditions for every applicator on every site.</div></div>
+        </div>
+      </div>
+      <div class="val-card rv rs">
+        <div class="val-inner">
+          <div class="val-front"><div class="val-front-ico"><i class="fa fa-rocket"></i></div><div class="val-front-t">Continuous Innovation</div><div class="val-front-s">Hover to explore</div></div>
+          <div class="val-back"><div class="val-back-ttl">Continuous Innovation</div><div class="val-back-d">We are already developing next-generation adhesive systems for ultra-large format panels (&gt;1500mm) and façade cladding at extreme heights. India's construction is evolving — our chemistry is staying ahead of it.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<section id="numbers">
+  <div class="num-bg-text">CANO</div>
+  <div class="ctr">
+    <div class="num-g">
+      <div class="num-box rv">
+        <div class="num-ico"><i class="fa fa-users"></i></div>
+        <div class="num-val"><span class="cnum" data-t="10000">0</span><span class="num-suf">+</span></div>
+        <div class="num-lbl">Professionals Trust CANO</div>
+      </div>
+      <div class="num-box rv">
+        <div class="num-ico"><i class="fa fa-building"></i></div>
+        <div class="num-val"><span class="cnum" data-t="50000">0</span><span class="num-suf">+</span></div>
+        <div class="num-lbl">Projects Completed</div>
+      </div>
+      <div class="num-box rv">
+        <div class="num-ico"><i class="fa fa-industry"></i></div>
+        <div class="num-val"><span class="cnum" data-t="10">0</span><span class="num-suf">+</span></div>
+        <div class="num-lbl">Manufacturing Plants</div>
+      </div>
+      <div class="num-box rv">
+        <div class="num-ico"><i class="fa fa-map-marker-alt"></i></div>
+        <div class="num-val"><span class="cnum" data-t="20">0</span><span class="num-suf">+</span></div>
+        <div class="num-lbl">States Covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INDIA COVERAGE ===== -->
+<section id="coverage" class="sect">
+  <div class="ctr">
+    <div class="cov-g">
+      <!-- Animated India map placeholder with pulse dots -->
+      <div class="cov-map-wrap rv rl">
+        <svg class="cov-svg" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(25,184,201,0.2)"/>
+              <stop offset="100%" stop-color="rgba(25,184,201,0)"/>
+            </radialGradient>
+          </defs>
+          <!-- Simplified India silhouette path -->
+          <path class="cov-zone" d="M200,20 L240,25 L280,40 L310,55 L330,80 L340,110 L345,140 L340,165 L350,180 L360,200 L355,225 L345,240 L335,260 L320,275 L300,295 L280,320 L260,345 L245,370 L235,395 L228,420 L222,445 L218,465 L215,475 L210,465 L205,445 L200,420 L190,395 L175,365 L155,335 L135,305 L115,280 L100,255 L90,230 L85,205 L80,185 L75,165 L70,145 L72,120 L80,100 L95,75 L115,55 L140,38 L165,27 Z"/>
+          <!-- Punjab/Haryana region -->
+          <circle cx="185" cy="90" r="22" fill="rgba(25,184,201,0.12)" stroke="rgba(25,184,201,0.3)" stroke-width="1"/>
+          <!-- Maharashtra -->
+          <circle cx="145" cy="260" r="28" fill="rgba(25,184,201,0.1)" stroke="rgba(25,184,201,0.25)" stroke-width="1"/>
+          <!-- Tamil Nadu -->
+          <circle cx="195" cy="390" r="20" fill="rgba(25,184,201,0.1)" stroke="rgba(25,184,201,0.2)" stroke-width="1"/>
+          <!-- West Bengal -->
+          <circle cx="290" cy="195" r="18" fill="rgba(25,184,201,0.08)" stroke="rgba(25,184,201,0.2)" stroke-width="1"/>
+          <!-- Gujarat -->
+          <circle cx="105" cy="195" r="20" fill="rgba(25,184,201,0.09)" stroke="rgba(25,184,201,0.22)" stroke-width="1"/>
+          <!-- Noida / HQ label -->
+          <circle cx="200" cy="110" r="5" fill="var(--teal)" opacity="0.9"/>
+          <text x="210" y="108" font-family="Inter,sans-serif" font-size="9" fill="rgba(25,184,201,0.8)" font-weight="600">HQ: Noida</text>
+          <!-- Pulse rings -->
+          <circle cx="200" cy="110" r="10" fill="none" stroke="rgba(25,184,201,0.4)" stroke-width="1.5">
+            <animate attributeName="r" from="8" to="22" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.6" to="0" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="145" cy="260" r="8" fill="rgba(25,184,201,0.8)">
+            <animate attributeName="r" from="4" to="10" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.8" to="0.2" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="195" cy="390" r="6" fill="rgba(25,184,201,0.8)">
+            <animate attributeName="r" from="3" to="9" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.7" to="0.1" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="290" cy="195" r="6" fill="rgba(25,184,201,0.8)">
+            <animate attributeName="r" from="3" to="8" dur="2.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.7" to="0.1" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+      <div class="cov-content rv rr">
+        <div>
+          <span class="s-lbl">Pan-India Presence</span>
+          <h2 class="s-ttl">Wherever India Builds, We Are There</h2>
+        </div>
+        <p class="s-bod">With 10+ manufacturing plants and a field team of 300+ personnel, CANO Crystal maintains active technical presence in every major construction market across India — from the industrial corridors of UP to the coastal zones of Kerala, and from Gujarat's commercial hubs to West Bengal's residential developments.</p>
+        <div class="cov-items">
+          <div class="cov-item rv">
+            <div class="cov-item-dot"></div>
+            <div><div class="cov-item-t">North India — Headquarters</div><div class="cov-item-d">Plot No 29, Sector 142, Noida, UP 201305. Primary R&D and production centre.</div></div>
+          </div>
+          <div class="cov-item rv">
+            <div class="cov-item-dot"></div>
+            <div><div class="cov-item-t">West India — Gujarat &amp; Maharashtra</div><div class="cov-item-d">Active distribution and technical support covering high-volume commercial construction in Mumbai, Pune, Ahmedabad, and Surat.</div></div>
+          </div>
+          <div class="cov-item rv">
+            <div class="cov-item-dot"></div>
+            <div><div class="cov-item-t">South India — Tamil Nadu &amp; Kerala</div><div class="cov-item-d">Growing presence in residential and hospitality sectors, with Epoxy Grout gaining strong adoption in coastal zone projects.</div></div>
+          </div>
+          <div class="cov-item rv">
+            <div class="cov-item-dot"></div>
+            <div><div class="cov-item-t">East India — West Bengal &amp; Odisha</div><div class="cov-item-d">Expanding distribution network supporting large-format tile adoption in new urban development zones.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARISON TABLE ===== -->
+<section id="compare" class="sect">
+  <div class="ctr">
+    <div class="cmp-head">
+      <span class="s-lbl rv">Why We're Different</span>
+      <h2 class="s-ttl dk rv">CANO Bond vs. Traditional Methods</h2>
+      <p class="s-bod dk rv">The shift from cement-sand mortar to polymer adhesive isn't just about convenience — it's a fundamental upgrade in bond quality, productivity, and long-term reliability.</p>
+    </div>
+    <div class="rv rs">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Comparison Factor</th>
+            <th class="hl">CANO Bond Adhesive</th>
+            <th>Cement-Sand Mortar</th>
+            <th>Generic Adhesive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Tensile Bond Strength</td><td class="hl"><span class="cmp-yes">≥1.0 N/mm²</span></td><td>0.3–0.5 N/mm²</td><td>0.5–0.7 N/mm²</td></tr>
+          <tr><td>Open Time (workability)</td><td class="hl"><span class="cmp-yes">Up to 20 minutes</span></td><td>5–8 minutes</td><td>10–12 minutes</td></tr>
+          <tr><td>Hollow Sound After Fix</td><td class="hl"><span class="cmp-yes">Zero</span></td><td><span class="cmp-no">Common</span></td><td><span class="cmp-no">Occasional</span></td></tr>
+          <tr><td>Wet Zone / Pool Performance</td><td class="hl"><span class="cmp-yes">Certified</span></td><td><span class="cmp-no">Not suitable</span></td><td>Limited</td></tr>
+          <tr><td>Large Format Tiles (>600mm)</td><td class="hl"><span class="cmp-yes">Full support</span></td><td><span class="cmp-no">Fails</span></td><td>Variable</td></tr>
+          <tr><td>Batch-to-Batch Consistency</td><td class="hl"><span class="cmp-yes">ISO controlled</span></td><td><span class="cmp-no">None</span></td><td>Variable</td></tr>
+          <tr><td>On-Site Technical Support</td><td class="hl"><span class="cmp-yes">Included</span></td><td><span class="cmp-no">None</span></td><td><span class="cmp-no">None</span></td></tr>
+          <tr><td>Application Productivity</td><td class="hl"><span class="cmp-yes">2× faster</span></td><td>Baseline</td><td>1.2× faster</td></tr>
+          <tr><td>Exterior &amp; Facade Use</td><td class="hl"><span class="cmp-yes">Up to 22 floors tested</span></td><td><span class="cmp-no">Not certified</span></td><td>Ground level only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOIN / CTA ===== -->
+<section id="join">
+  <div class="join-rings"><div class="jr"></div><div class="jr"></div><div class="jr"></div></div>
+  <div class="ctr">
+    <div class="join-inner">
+      <span class="s-lbl rv">Work with Us</span>
+      <h2 class="s-ttl rv">Ready to Upgrade Your Installation?</h2>
+      <p class="s-bod rv">Whether you're specifying a product for a large project or switching from mortar for the first time — our technical team will guide you to the right CANO Bond grade, absolutely free.</p>
+      <div class="join-acts rv">
+        <a class="btn-p" href="Tile-Adhesives-and-Grouts.html"><i class="fa fa-layer-group"></i> Explore Products</a>
+        <a class="btn-w" href="contact.html"><i class="fa fa-headset"></i> Talk to an Expert</a>
+      </div>
+      <div class="join-contacts rv">
+        <div class="jc"><i class="fa fa-map-marker-alt"></i><span>Plot No 29, Sector 142, Noida, UP 201305</span></div>
+        <div class="jc"><i class="fa fa-phone"></i><a href="tel:+919520899699">+91 95208 99699</a></div>
+        <div class="jc"><i class="fa fa-envelope"></i><a href="mailto:Info@canocrystal.com">Info@canocrystal.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="ctr">
+    <div class="ft-g">
+      <div class="rv rl">
+        <img src="assets/images/resources/logo-2.png" alt="CANO Crystal"/>
+        <p class="ft-desc">CANO Crystal Private Limited — delivering high-performance tile adhesives and construction chemicals across India, backed by German-engineered polymer technology and 10+ manufacturing facilities.</p>
+        <div class="ft-socs">
+          <a class="fsoc" href="https://www.facebook.com/share/p/18JipiKkQo" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+          <a class="fsoc" href="https://www.linkedin.com/in/cano-crystal-9a8a863b3" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+          <a class="fsoc" href="https://www.instagram.com/canocrystal2026" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+          <a class="fsoc" href="https://x.com/CanoCrystal123" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+          <a class="fsoc" href="https://wa.me/919520899699" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="rv"><div class="ft-ct">Products</div><div class="ft-lks"><a href="CT-333.html">CT-333 Tile Adhesive</a><a href="CVT-444.html">CVT-444 Anti-Skid</a><a href="IWT-666.html">IWT-666 High Performance</a><a href="VT-777.html">VT-777 Waterproof</a><a href="EWT-888.html">EWT-888 Heavy Duty</a><a href="epoxy-grout.html">Epoxy Grout System</a></div></div>
+      <div class="rv"><div class="ft-ct">Company</div><div class="ft-lks"><a href="about.html">About Us</a><a href="Tile-Adhesives-and-Grouts.html">All Products</a><a href="contact.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a></div></div>
+      <div class="rv"><div class="ft-ct">Contact</div><div class="ft-ci"><i class="fa fa-map-marker-alt"></i><span>Plot No 29, Sector 142, Noida, UP 201305</span></div><div class="ft-ci"><i class="fa fa-phone"></i><a href="tel:+919520899699" style="color:rgba(255,255,255,.38);">+91 95208 99699</a></div><div class="ft-ci"><i class="fa fa-envelope"></i><a href="mailto:Info@canocrystal.com" style="color:rgba(255,255,255,.38);">Info@canocrystal.com</a></div><div class="ft-ci"><i class="fab fa-whatsapp" style="color:#25D366;"></i><a href="https://wa.me/919520899699" style="color:rgba(255,255,255,.38);">WhatsApp Us</a></div></div>
+    </div>
+    <div class="ft-bot">
+      <p class="ft-copy">Copyright &copy; 2026 CANO Crystal Private Limited | All Rights Reserved</p>
+      <div class="ft-bl"><a href="about.html">About</a><a href="privacy-policy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="https://www.kanhaiyasuthar.com/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.15);">TechSpeeX</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="fabs">
+  <div class="fab fab-top" id="fabTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-arrow-up"></i></div>
+  <a class="fab fab-wa" href="https://wa.me/919520899699" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<!-- =====================================================  SCRIPTS -->
+<script>
+/* CURSOR */
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function ac(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cd.style.left=mx+'px';cd.style.top=my+'px';cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(ac);})();
+document.querySelectorAll('a,button,input,select,.val-card,.num-box,.cov-item,.who-feat,.mv-card,.cmp-table tr,.cert-b').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+});
+
+/* PRELOADER */
+let pct=0;const pN=document.getElementById('preN');
+const pt=setInterval(()=>{pct+=Math.random()*8+2;if(pct>=100){pct=100;clearInterval(pt);}pN.textContent=Math.floor(pct)+'%';},60);
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('pre').classList.add('out');
+    // Trigger page hero accent underline
+    setTimeout(()=>{
+      const acc=document.getElementById('phAccent');
+      if(acc) acc.classList.add('drawn');
+    },800);
+  },1800);
+});
+
+/* PAGE HERO CANVAS */
+(()=>{
+  const cv=document.getElementById('ph-canvas');
+  if(!cv) return;
+  const ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  function sz(){W=cv.width=window.innerWidth;H=cv.height=cv.parentElement.offsetHeight;}
+  sz(); window.addEventListener('resize',sz);
+  function Pt(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.4;this.vy=-Math.random()*.35-.05;this.r=Math.random()*1.4+.4;this.a=Math.random()*.3+.07;this.life=0;this.max=Math.random()*240+160;}
+  for(let i=0;i<70;i++) pts.push(new Pt());
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110){ctx.save();ctx.globalAlpha=.05*(1-d/110);ctx.strokeStyle='#19b8c9';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();ctx.restore();}
+      }
+    }
+    pts.forEach(p=>{ctx.save();ctx.globalAlpha=p.a*(1-p.life/p.max);ctx.fillStyle='#19b8c9';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore();p.x+=p.vx;p.y+=p.vy;p.life++;if(p.life>p.max||p.y<-10)Object.assign(p,new Pt());});
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* NAVBAR */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('stuck',window.scrollY>50);
+  document.getElementById('fabTop').classList.toggle('vis',window.scrollY>400);
+});
+
+/* MOBILE MENU */
+function toggleMob(){document.getElementById('mobnav').classList.toggle('open');document.getElementById('ntog').classList.toggle('open');}
+
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const sibs=[...e.target.parentElement.querySelectorAll('.rv')];
+      const idx=sibs.indexOf(e.target);
+      e.target.style.transitionDelay=(idx*.09)+'s';
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* TIMELINE LINE DRAW */
+const tlObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){document.getElementById('tlFill').classList.add('run');tlObs.disconnect();}});
+},{threshold:.3});
+const tls=document.getElementById('timeline');
+if(tls) tlObs.observe(tls);
+
+/* COUNTER */
+const coObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,target=parseInt(el.dataset.t),dur=1800,step=target/(dur/16);
+      let cur=0;
+      const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=target>=1000?Math.floor(cur).toLocaleString('en-IN'):Math.floor(cur);},16);
+      coObs.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.cnum').forEach(c=>coObs.observe(c));
+
+/* MAGNETIC BUTTONS */
+document.querySelectorAll('.btn-p,.btn-g,.btn-w,.nav-btn').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)*.3,dy=(e.clientY-r.top-r.height/2)*.3;
+    btn.style.transform=`translateY(-3px) translate(${dx}px,${dy}px)`;
+    btn.style.transition='transform .15s';
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='';btn.style.transition='transform .4s var(--spring)';});
+});
+
+/* 3D TILT ON VALUE CARDS */
+document.querySelectorAll('.num-box').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)/(r.width/2);
+    const dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+    card.style.transform=`translateY(-6px) rotateX(${-dy*5}deg) rotateY(${dx*5}deg)`;
+    card.style.transition='transform .1s';
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.transition='transform .35s var(--spring)';});
+});
+</script>
+</body>
+</html>

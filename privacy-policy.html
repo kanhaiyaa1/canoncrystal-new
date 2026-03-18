@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy | CANO Crystal Private Limited</title>
+  <meta name="description" content="Privacy Policy for CANO Crystal Private Limited — how we collect, use, and protect your information on canocrystal.com."/>
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png"/>
+  <link rel="manifest" href="assets/images/favicons/site.webmanifest"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+  :root{
+    --teal:#19b8c9;--teal-d:#0f8f9e;--teal-glow:rgba(25,184,201,.18);
+    --teal-pale:rgba(25,184,201,.07);--teal-mid:rgba(25,184,201,.12);
+    --navy:#0e1320;--navy-mid:#131927;--navy-light:#1c2438;--navy-card:#182030;
+    --white:#fff;--off:#f2f7f8;--muted:rgba(255,255,255,.38);--border:rgba(255,255,255,.07);
+    --text-l:rgba(255,255,255,.65);
+    --r:8px;--r-lg:16px;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.4,0,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;overflow-x:hidden;}
+  body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;cursor:none;}
+  img{max-width:100%;display:block;}a{text-decoration:none;color:inherit;}ul{list-style:none;}
+
+  /* CURSOR */
+  #cd{width:7px;height:7px;background:var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s var(--spring),height .15s var(--spring);}
+  #cr{width:34px;height:34px;border:1.5px solid var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);opacity:.55;transition:width .3s var(--spring),height .3s var(--spring);}
+  body.ch #cd{width:12px;height:12px;background:#0ed2e8;}
+  body.ch #cr{width:52px;height:52px;opacity:.28;background:var(--teal-glow);}
+  #wipe{position:fixed;inset:0;z-index:99990;background:var(--teal);animation:wipe .9s var(--ease) forwards;}
+  @keyframes wipe{0%{transform:scaleX(1);transform-origin:left;}50%{transform:scaleX(1);}100%{transform:scaleX(0);transform-origin:right;}}
+  #pre{position:fixed;inset:0;z-index:99980;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .7s,visibility .7s;}
+  #pre.out{opacity:0;visibility:hidden;}
+  .pre-logo{font-family:math;font-size:2.2rem;font-weight:800;letter-spacing:3px;}
+  .pre-logo span{color:var(--teal);}
+  .pre-bar{width:160px;height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+  .pre-fill{height:100%;background:linear-gradient(90deg,var(--teal-d),var(--teal),#0ed2e8);transform:scaleX(0);transform-origin:left;animation:pf 1.4s var(--ease) forwards;}
+  @keyframes pf{to{transform:scaleX(1);}}
+  .pre-pct{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:600;text-transform:uppercase;}
+
+  /* NAV */
+  #nav{position:fixed;top:0;left:0;right:0;z-index:5000;padding:22px 0;transition:padding .4s var(--ease),background .4s,box-shadow .4s;}
+  #nav.stuck{padding:13px 0;background:rgba(14,19,32,.96);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border),0 8px 40px rgba(0,0,0,.5);}
+  .nw{max-width:1340px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:40px;}
+  .nl img{height:42px;width:auto;transition:transform .3s var(--spring);}.nl:hover img{transform:scale(1.04);}
+  .nls{display:flex;align-items:center;gap:2px;flex:1;}
+  .nk{font-size:13.5px;font-weight:500;color:var(--text-l);padding:8px 15px;border-radius:var(--r);transition:color .25s;position:relative;}
+  .nk::after{content:'';position:absolute;bottom:4px;left:15px;right:15px;height:1.5px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);}
+  .nk:hover{color:var(--white);}.nk:hover::after{transform:scaleX(1);}
+  .ndrop{position:relative;}
+  .ndm{position:absolute;top:calc(100% + 12px);left:0;background:var(--navy-light);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px;min-width:220px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s var(--ease);box-shadow:0 24px 60px rgba(0,0,0,.55);}
+  .ndrop:hover .ndm{opacity:1;visibility:visible;transform:translateY(0);}
+  .ndgl{font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--teal);padding:6px 12px 4px;display:block;}
+  .ndm a{display:block;padding:8px 12px;font-size:13px;color:var(--text-l);border-radius:var(--r);transition:color .2s,background .2s,padding-left .2s;}
+  .ndm a:hover{color:var(--teal);background:var(--teal-pale);}
+  .ndd{height:1px;background:var(--border);margin:6px 0;}
+  .nr{display:flex;align-items:center;gap:14px;margin-left:auto;}
+  .nph{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--teal);}
+  .nph i{animation:rb 3s ease infinite;}
+  @keyframes rb{0%,90%,100%{transform:rotate(0);}92%{transform:rotate(15deg);}94%{transform:rotate(-12deg);}96%{transform:rotate(8deg);}}
+  .nbtn{font-family:math;font-size:13px;font-weight:700;background:var(--teal);color:var(--navy);padding:9px 22px;border-radius:var(--r);transition:background .25s,transform .2s,box-shadow .25s;}
+  .nbtn:hover{background:#0ed2e8;transform:translateY(-2px);box-shadow:0 8px 24px rgba(25,184,201,.45);}
+  #ntog{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+  #ntog span{display:block;width:22px;height:2px;background:var(--white);transition:all .3s;}
+  #ntog.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+  #ntog.open span:nth-child(2){opacity:0;}
+  #ntog.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+  #mobnav{display:none;position:fixed;inset:0;background:var(--navy-mid);z-index:4999;padding:90px 36px 40px;flex-direction:column;gap:4px;overflow-y:auto;}
+  #mobnav.open{display:flex;}
+  .mit{font-family:math;font-size:26px;font-weight:800;color:var(--white);padding:14px 0;border-bottom:1px solid var(--border);transition:color .2s,padding-left .2s;}
+  .mit:hover{color:var(--teal);padding-left:8px;}
+  .msub{padding:8px 0 0 16px;display:flex;flex-direction:column;gap:4px;}
+  .msub a{font-size:16px;color:var(--text-l);padding:5px 0;transition:color .2s;}.msub a:hover{color:var(--teal);}
+  .mct{margin-top:24px;display:flex;flex-direction:column;gap:12px;}
+  .mct a{font-size:15px;color:var(--teal);display:flex;align-items:center;gap:10px;}
+
+  /* UTILS */
+  .ctr{max-width:1340px;margin:0 auto;padding:0 40px;}
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+  .rv.rl{transform:translateX(-28px);}.rv.rr{transform:translateX(28px);}
+  .rv.in{opacity:1!important;transform:none!important;}
+
+  /* =====================================================
+     HERO — minimal, document-appropriate
+  ===================================================== */
+  #ph{
+    padding:130px 0 64px;background:var(--navy);
+    position:relative;overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .ph-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 100% 50%,rgba(25,184,201,.06),transparent 60%);}
+  .ph-in{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;flex-wrap:wrap;}
+  .ph-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(25,184,201,.1);border:1px solid rgba(25,184,201,.2);border-radius:40px;padding:5px 16px;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--teal);text-transform:uppercase;margin-bottom:16px;}
+  .bdot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:ping 2s infinite;}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(25,184,201,.6);}70%{box-shadow:0 0 0 8px rgba(25,184,201,0);}100%{box-shadow:0 0 0 0 rgba(25,184,201,0);}}
+  .ph-title{font-family:math;font-size:clamp(36px,5vw,64px);font-weight:800;line-height:.95;letter-spacing:-2px;color:var(--white);margin-bottom:16px;}
+  .ph-title span{background:linear-gradient(135deg,var(--teal),#0ed2e8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .ph-sub{font-size:15px;color:var(--text-l);line-height:1.7;max-width:520px;}
+  /* meta info */
+  .ph-meta{display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0;}
+  .ph-meta-pill{display:flex;align-items:center;gap:8px;background:var(--navy-card);border:1px solid var(--border);border-radius:var(--r);padding:9px 16px;font-size:12.5px;color:var(--text-l);}
+  .ph-meta-pill i{color:var(--teal);font-size:13px;}
+  .ph-meta-pill strong{color:var(--white);}
+  /* breadcrumb */
+  .pcrumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:20px;}
+  .pcrumb a{color:var(--teal);transition:color .2s;}.pcrumb a:hover{color:#0ed2e8;}
+  .pcrumb span{color:var(--border);}
+
+  /* =====================================================
+     READING PROGRESS BAR
+  ===================================================== */
+  #readingBar{
+    position:fixed;top:0;left:0;height:3px;z-index:99995;
+    background:linear-gradient(90deg,var(--teal-d),var(--teal),#0ed2e8);
+    width:0%;transition:width .1s linear;
+  }
+
+  /* =====================================================
+     DOCUMENT LAYOUT — sticky TOC + content
+  ===================================================== */
+  #docbody{padding:72px 0 100px;background:var(--navy);}
+  .doc-g{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:flex-start;}
+
+  /* TOC sidebar */
+  .toc{position:sticky;top:100px;}
+  .toc-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:14px;}
+  .toc-list{display:flex;flex-direction:column;gap:2px;}
+  .toc-item{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 12px;border-radius:var(--r);
+    font-size:13px;color:var(--text-l);
+    cursor:pointer;transition:all .22s var(--ease);
+    border-left:2px solid transparent;
+    line-height:1.35;
+  }
+  .toc-item:hover{color:var(--white);background:rgba(25,184,201,.06);border-left-color:rgba(25,184,201,.3);}
+  .toc-item.active{color:var(--teal);background:rgba(25,184,201,.08);border-left-color:var(--teal);font-weight:600;}
+  .toc-num{font-size:10px;font-weight:800;color:var(--teal);opacity:.55;flex-shrink:0;min-width:16px;}
+  .toc-item.active .toc-num{opacity:1;}
+  /* divider below TOC */
+  .toc-div{height:1px;background:var(--border);margin:18px 0;}
+  .toc-back{
+    display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--text-l);
+    padding:8px 12px;border-radius:var(--r);transition:all .22s;cursor:pointer;
+  }
+  .toc-back:hover{color:var(--teal);}
+
+  /* POLICY CONTENT */
+  .policy{max-width:780px;}
+  /* intro card */
+  .policy-intro{
+    background:rgba(25,184,201,.07);border:1px solid rgba(25,184,201,.18);
+    border-radius:var(--r-lg);padding:22px 26px;margin-bottom:48px;
+    font-size:14.5px;color:var(--text-l);line-height:1.78;
+  }
+  .policy-intro strong{color:var(--teal);}
+  /* section */
+  .pol-section{margin-bottom:52px;scroll-margin-top:110px;}
+  .pol-section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+  .pol-num{
+    width:36px;height:36px;border-radius:var(--r);
+    background:var(--teal-mid);border:1px solid rgba(25,184,201,.2);
+    display:flex;align-items:center;justify-content:center;
+    font-family:math;font-size:13px;font-weight:800;color:var(--teal);
+    flex-shrink:0;
+  }
+  .pol-title{font-family:math;font-size:20px;font-weight:800;color:var(--white);}
+  .pol-body{font-size:15px;line-height:1.85;color:var(--text-l);}
+  .pol-body p+p{margin-top:14px;}
+  /* list inside policy */
+  .pol-list{display:flex;flex-direction:column;gap:9px;margin:14px 0;}
+  .pol-li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--text-l);line-height:1.6;}
+  .pol-li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:8px;}
+  /* last updated */
+  .pol-updated{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:10px;font-size:12.5px;font-weight:600;
+    color:var(--muted);background:var(--navy-card);
+    border:1px solid var(--border);border-radius:var(--r);
+    padding:7px 14px;
+  }
+  .pol-updated i{color:var(--teal);}
+
+  /* =====================================================
+     CTA BAND
+  ===================================================== */
+  #ctaband{background:var(--navy-mid);padding:72px 0;border-top:1px solid var(--border);}
+  .cta-in{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+  .cta-in h2{font-family:math;font-size:clamp(20px,2.8vw,32px);font-weight:800;color:var(--white);}
+  .cta-in p{font-size:14.5px;color:var(--text-l);margin-top:8px;max-width:460px;}
+  .cta-acts{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-t{font-family:math;font-size:13.5px;font-weight:700;background:var(--teal);color:var(--navy);padding:12px 26px;border-radius:var(--r);display:inline-flex;align-items:center;gap:8px;transition:all .25s var(--spring);}
+  .btn-t:hover{background:#0ed2e8;transform:translateY(-2px);box-shadow:0 12px 32px rgba(25,184,201,.45);}
+  .btn-g{font-family:math;font-size:13.5px;font-weight:600;border:1.5px solid rgba(25,184,201,.3);color:var(--teal);padding:11px 24px;border-radius:var(--r);display:inline-flex;align-items:center;gap:8px;transition:all .25s var(--spring);}
+  .btn-g:hover{border-color:var(--teal);color:var(--white);background:rgba(25,184,201,.08);transform:translateY(-2px);}
+
+  /* FOOTER */
+  footer{background:#080d18;padding:78px 0 0;}
+  .ftg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid var(--border);}
+  .ftb img{height:38px;margin-bottom:18px;}
+  .ftd{font-size:13.5px;color:rgba(255,255,255,.35);line-height:1.78;max-width:280px;margin-bottom:22px;}
+  .fts{display:flex;gap:9px;}
+  .fs{width:35px;height:35px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12.5px;color:rgba(255,255,255,.45);transition:all .3s var(--spring);}
+  .fs:hover{background:var(--teal);border-color:var(--teal);color:var(--navy);transform:translateY(-3px) scale(1.1);}
+  .fct{font-family:math;font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:18px;}
+  .flk{display:flex;flex-direction:column;gap:9px;}
+  .flk a{font-size:12.5px;color:rgba(255,255,255,.38);display:flex;align-items:center;gap:6px;transition:color .2s,padding-left .2s;}
+  .flk a::before{content:'›';color:var(--teal);font-size:14px;flex-shrink:0;}
+  .flk a:hover{color:var(--teal);padding-left:4px;}
+  .fci{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:12px;line-height:1.55;}
+  .fci i{color:var(--teal);margin-top:2px;flex-shrink:0;}
+  .fbot{display:flex;justify-content:space-between;align-items:center;padding:22px 0;flex-wrap:wrap;gap:10px;}
+  .fcp{font-size:12.5px;color:rgba(255,255,255,.2);}
+  .fbl{display:flex;gap:18px;}
+  .fbl a{font-size:12.5px;color:rgba(255,255,255,.2);transition:color .2s;}.fbl a:hover{color:var(--teal);}
+  .fabs{position:fixed;bottom:30px;right:28px;z-index:2000;display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+  .fab{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 6px 22px rgba(0,0,0,.35);transition:transform .3s var(--spring);cursor:pointer;}
+  .fab:hover{transform:scale(1.13) translateY(-2px);}
+  .fab-wa{background:#25D366;color:white;}
+  .fab-top{background:var(--teal);color:var(--navy);opacity:0;pointer-events:none;transition:opacity .3s;}
+  .fab-top.vis{opacity:1;pointer-events:all;}
+
+  @media(max-width:900px){
+    .doc-g{grid-template-columns:1fr;}.toc{position:static;display:none;}
+    .ph-in{flex-direction:column;align-items:flex-start;gap:24px;}.ph-meta{align-items:flex-start;}
+    .ftg{grid-template-columns:1fr 1fr;gap:36px;}.cta-in{flex-direction:column;}
+  }
+  @media(max-width:640px){
+    .ctr{padding:0 20px;}.nw{padding:0 20px;}
+    .nls,.nr .nph,.nr .nbtn{display:none;}#ntog{display:flex;}
+    .ftg{grid-template-columns:1fr;}.cta-acts{flex-direction:column;}
+  }
+  </style>
+</head>
+<body>
+<div id="readingBar" id="readingBar"></div>
+<div id="wipe"></div>
+<div id="cd"></div><div id="cr"></div>
+<div id="pre">
+  <div class="pre-logo">CANO <span>Crystal</span></div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+  <div class="pre-pct" id="preN">0%</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nw">
+    <a class="nl" href="index.html"><img src="assets/images/resources/logo-2.png" alt="CANO Crystal"/></a>
+    <ul class="nls">
+      <li><a class="nk" href="index.html">Home</a></li>
+      <li><a class="nk" href="about.html">About</a></li>
+      <li class="ndrop">
+        <a class="nk" href="Tile-Adhesives-and-Grouts.html">Products <i class="fa fa-angle-down" style="font-size:9px;margin-left:2px;"></i></a>
+        <div class="ndm">
+          <span class="ndgl">Tile Adhesives</span>
+          <a href="CT-333.html">CT-333 — Tile Super Adhesive</a>
+          <a href="CVT-444.html">CVT-444 — Anti-Skid Adhesive</a>
+          <a href="IWT-666.html">IWT-666 — High Performance</a>
+          <a href="VT-777.html">VT-777 — Waterproof Adhesive</a>
+          <a href="EWT-888.html">EWT-888 — Heavy Duty</a>
+          <div class="ndd"></div>
+          <span class="ndgl">Specialty</span>
+          <a href="epoxy-grout.html">Epoxy Grout System</a>
+        </div>
+      </li>
+      <li><a class="nk" href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nr">
+      <a class="nph" href="tel:+919520899699"><i class="fa fa-phone"></i> +91 95208 99699</a>
+      <a class="nbtn" href="contact.html">Contact Us</a>
+    </div>
+    <button id="ntog" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobnav">
+  <button style="position:absolute;top:20px;right:24px;background:none;border:none;color:var(--white);font-size:28px;cursor:pointer;" onclick="toggleMob()">&#10005;</button>
+  <a class="mit" href="index.html">Home</a><a class="mit" href="about.html">About</a>
+  <a class="mit" href="Tile-Adhesives-and-Grouts.html">Products</a>
+  <div class="msub"><a href="CT-333.html">CT-333</a><a href="CVT-444.html">CVT-444</a><a href="IWT-666.html">IWT-666</a><a href="VT-777.html">VT-777</a><a href="EWT-888.html">EWT-888</a><a href="epoxy-grout.html">Epoxy Grout</a></div>
+  <a class="mit" href="contact.html">Contact</a>
+  <div class="mct"><a href="tel:+919520899699"><i class="fa fa-phone"></i>+91 95208 99699</a><a href="mailto:Info@canocrystal.com"><i class="fa fa-envelope"></i>Info@canocrystal.com</a></div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="ph">
+  <div class="ph-mesh"></div>
+  <div class="ctr">
+    <div class="ph-in rv">
+      <div>
+        <div class="ph-badge"><div class="bdot"></div>Legal</div>
+        <h1 class="ph-title">Privacy<br/><span>Policy.</span></h1>
+        <p class="ph-sub">Your privacy matters to us. This policy explains how CANO Crystal collects, uses, and protects your information when you visit <strong style="color:var(--white);">www.canocrystal.com</strong>.</p>
+        <div class="pcrumb">
+          <a href="index.html">Home</a><span>/</span>
+          <span style="color:var(--white);">Privacy Policy</span>
+        </div>
+      </div>
+      <div class="ph-meta">
+        <div class="ph-meta-pill"><i class="fa fa-calendar-alt"></i><span>Last Updated: <strong>January 2026</strong></span></div>
+        <div class="ph-meta-pill"><i class="fa fa-building"></i><span><strong>CANO Crystal Private Limited</strong></span></div>
+        <div class="ph-meta-pill"><i class="fa fa-globe"></i><span>www.canocrystal.com</span></div>
+        <div class="ph-meta-pill"><i class="fa fa-list-ol"></i><span><strong>8</strong> sections</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOCUMENT BODY ===== -->
+<section id="docbody">
+  <div class="ctr">
+    <div class="doc-g">
+
+      <!-- STICKY TOC -->
+      <aside class="toc">
+        <div class="toc-label">Contents</div>
+        <div class="toc-list">
+          <div class="toc-item active" onclick="scrollTo('s1')"><span class="toc-num">01</span>Information We Collect</div>
+          <div class="toc-item" onclick="scrollTo('s2')"><span class="toc-num">02</span>How We Use Your Information</div>
+          <div class="toc-item" onclick="scrollTo('s3')"><span class="toc-num">03</span>Data Sharing &amp; Disclosure</div>
+          <div class="toc-item" onclick="scrollTo('s4')"><span class="toc-num">04</span>Data Security</div>
+          <div class="toc-item" onclick="scrollTo('s5')"><span class="toc-num">05</span>Cookies</div>
+          <div class="toc-item" onclick="scrollTo('s6')"><span class="toc-num">06</span>Third-Party Links</div>
+          <div class="toc-item" onclick="scrollTo('s7')"><span class="toc-num">07</span>Changes to This Policy</div>
+          <div class="toc-item" onclick="scrollTo('s8')"><span class="toc-num">08</span>Contact Information</div>
+        </div>
+        <div class="toc-div"></div>
+        <a class="toc-back" href="index.html"><i class="fa fa-arrow-left"></i> Back to Home</a>
+        <a class="toc-back" href="contact.html" style="margin-top:4px;"><i class="fa fa-envelope"></i> Contact Us</a>
+      </aside>
+
+      <!-- POLICY CONTENT -->
+      <div class="policy">
+
+        <!-- Intro card -->
+        <div class="policy-intro rv">
+          This Privacy Policy applies to the website <strong>www.canocrystal.com</strong> operated by <strong>CANO Crystal Private Limited</strong>. By accessing or using this website, you agree to the terms described in this policy. If you do not agree, please discontinue use of this website.
+        </div>
+
+        <!-- Section 1 -->
+        <div class="pol-section rv" id="s1">
+          <div class="pol-section-head">
+            <div class="pol-num">01</div>
+            <div class="pol-title">Information We Collect</div>
+          </div>
+          <div class="pol-body">
+            <p>CANO Crystal may collect limited personal information when you voluntarily provide it through our website — primarily through our contact forms and product enquiry submissions. This includes:</p>
+            <ul class="pol-list">
+              <li class="pol-li">Full name</li>
+              <li class="pol-li">Email address</li>
+              <li class="pol-li">Phone number</li>
+              <li class="pol-li">Company or organisation details (where provided)</li>
+              <li class="pol-li">Any information you submit via contact or product enquiry forms, including project descriptions and product preferences</li>
+            </ul>
+            <p>We may also collect non-personal technical information automatically, including browser type, device information, IP address, referring URL, and pages visited — solely for website analytics and performance improvement purposes. This data cannot be used to identify you personally.</p>
+          </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="pol-section rv" id="s2">
+          <div class="pol-section-head">
+            <div class="pol-num">02</div>
+            <div class="pol-title">How We Use Your Information</div>
+          </div>
+          <div class="pol-body">
+            <p>The information collected is used strictly for legitimate business purposes. We will never use your data for purposes beyond those described below without your explicit consent:</p>
+            <ul class="pol-list">
+              <li class="pol-li">Responding to your product enquiries, requests for quotes, and technical guidance questions</li>
+              <li class="pol-li">Providing product information, specification documents, application guides, and technical details relevant to your project</li>
+              <li class="pol-li">Processing and fulfilling orders or bulk supply arrangements</li>
+              <li class="pol-li">Improving website functionality, content, and overall user experience</li>
+              <li class="pol-li">Internal business analysis and communication</li>
+            </ul>
+            <p>We do not use your information for automated decision-making, profiling, or marketing without your explicit opt-in consent.</p>
+          </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="pol-section rv" id="s3">
+          <div class="pol-section-head">
+            <div class="pol-num">03</div>
+            <div class="pol-title">Data Sharing and Disclosure</div>
+          </div>
+          <div class="pol-body">
+            <p>CANO Crystal does not sell, rent, trade, or otherwise transfer your personal information to any third parties for commercial purposes. Your data may be shared only in the following limited circumstances:</p>
+            <ul class="pol-list">
+              <li class="pol-li">To comply with applicable legal or regulatory obligations</li>
+              <li class="pol-li">To protect the rights, property, or safety of CANO Crystal, its employees, customers, or the public</li>
+              <li class="pol-li">To respond to lawful requests by competent government or regulatory authorities</li>
+              <li class="pol-li">With trusted service providers who assist in operating this website (such as our form submission processor, Formspree), where those providers are bound by confidentiality obligations and prohibited from using your data for their own purposes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="pol-section rv" id="s4">
+          <div class="pol-section-head">
+            <div class="pol-num">04</div>
+            <div class="pol-title">Data Security</div>
+          </div>
+          <div class="pol-body">
+            <p>We take reasonable and appropriate technical and organisational measures to protect the information you provide from unauthorised access, misuse, loss, alteration, or disclosure. These measures include secure HTTPS transmission of data submitted through our website forms.</p>
+            <p>However, no method of data transmission over the internet or electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your personal information, we cannot guarantee its absolute security. You submit information to this website at your own risk.</p>
+            <p>In the event of a data breach that affects your personal information, we will notify affected parties as required by applicable law.</p>
+          </div>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="pol-section rv" id="s5">
+          <div class="pol-section-head">
+            <div class="pol-num">05</div>
+            <div class="pol-title">Cookies</div>
+          </div>
+          <div class="pol-body">
+            <p>This website may use cookies — small text files stored on your device — to enhance your browsing experience and to analyse website traffic patterns. Cookies used on this website do not collect personally identifiable information and are not used to track you across other websites.</p>
+            <p>Types of cookies that may be used include:</p>
+            <ul class="pol-list">
+              <li class="pol-li"><strong style="color:var(--white);">Functional cookies</strong> — essential for the website to operate correctly (e.g. form submissions)</li>
+              <li class="pol-li"><strong style="color:var(--white);">Analytics cookies</strong> — anonymous data about how visitors use the website, used to improve content and performance</li>
+            </ul>
+            <p>You may disable cookies at any time through your browser settings. Note that disabling cookies may affect the functionality of some features of this website.</p>
+          </div>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="pol-section rv" id="s6">
+          <div class="pol-section-head">
+            <div class="pol-num">06</div>
+            <div class="pol-title">Third-Party Links</div>
+          </div>
+          <div class="pol-body">
+            <p>Our website may contain links to third-party websites, including our social media profiles (Facebook, LinkedIn, Instagram, X/Twitter, WhatsApp), map services (Google Maps), and form processing services (Formspree). These links are provided for your convenience.</p>
+            <p>CANO Crystal is not responsible for the privacy practices, content, or data handling of any external websites. We strongly encourage you to review the privacy policies of any third-party websites or services you visit or use. Clicking a third-party link from our website means you are leaving our site and are subject to the third party's own terms and policies.</p>
+          </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="pol-section rv" id="s7">
+          <div class="pol-section-head">
+            <div class="pol-num">07</div>
+            <div class="pol-title">Changes to This Policy</div>
+          </div>
+          <div class="pol-body">
+            <p>CANO Crystal reserves the right to update, modify, or replace this Privacy Policy at any time at our sole discretion. Any changes will be effective immediately upon posting the revised policy on this page. We will update the "Last Updated" date at the top of this page whenever material changes are made.</p>
+            <p>We encourage you to review this Privacy Policy periodically to stay informed about how we are protecting your information. Your continued use of this website after any changes to this policy constitutes your acceptance of the revised terms.</p>
+          </div>
+        </div>
+
+        <!-- Section 8 -->
+        <div class="pol-section rv" id="s8">
+          <div class="pol-section-head">
+            <div class="pol-num">08</div>
+            <div class="pol-title">Contact Information</div>
+          </div>
+          <div class="pol-body">
+            <p>If you have any questions, concerns, or requests regarding this Privacy Policy, or if you wish to request access to, correction of, or deletion of personal information we hold about you, please contact us through any of the following channels:</p>
+            <ul class="pol-list">
+              <li class="pol-li"><strong style="color:var(--white);">Phone:</strong> <a href="tel:+919520899699" style="color:var(--teal);">+91 95208 99699</a></li>
+              <li class="pol-li"><strong style="color:var(--white);">Email:</strong> <a href="mailto:Info@canocrystal.com" style="color:var(--teal);">Info@canocrystal.com</a></li>
+              <li class="pol-li"><strong style="color:var(--white);">Address:</strong> Plot No 29, Sector 142, Noida, Uttar Pradesh 201305, India</li>
+              <li class="pol-li"><strong style="color:var(--white);">Website:</strong> <a href="contact.html" style="color:var(--teal);">www.canocrystal.com/contact</a></li>
+            </ul>
+            <p>We will respond to all privacy-related requests within a reasonable timeframe.</p>
+            <div class="pol-updated"><i class="fa fa-clock"></i> Last Updated: January 2026</div>
+          </div>
+        </div>
+
+      </div><!-- /policy -->
+    </div><!-- /doc-g -->
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="ctaband">
+  <div class="ctr">
+    <div class="cta-in">
+      <div>
+        <h2>Have a Question About Your Data?</h2>
+        <p>Reach out to our team directly — we respond to all privacy enquiries within one business day.</p>
+      </div>
+      <div class="cta-acts">
+        <a class="btn-t" href="contact.html"><i class="fa fa-envelope"></i> Contact Us</a>
+        <a class="btn-g" href="Tile-Adhesives-and-Grouts.html"><i class="fa fa-layer-group"></i> View Products</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ctr">
+    <div class="ftg">
+      <div class="rv rl"><img src="assets/images/resources/logo-2.png" alt="CANO Crystal"/><p class="ftd">CANO Crystal Private Limited — high-performance tile adhesives and construction chemicals across India, backed by German-engineered polymer technology.</p><div class="fts"><a class="fs" href="https://www.facebook.com/share/p/18JipiKkQo" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a><a class="fs" href="https://www.linkedin.com/in/cano-crystal-9a8a863b3" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a><a class="fs" href="https://www.instagram.com/canocrystal2026" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a><a class="fs" href="https://x.com/CanoCrystal123" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a><a class="fs" href="https://wa.me/919520899699" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div class="rv"><div class="fct">Products</div><div class="flk"><a href="CT-333.html">CT-333 Tile Adhesive</a><a href="CVT-444.html">CVT-444 Anti-Skid</a><a href="IWT-666.html">IWT-666 High Performance</a><a href="VT-777.html">VT-777 Waterproof</a><a href="EWT-888.html">EWT-888 Heavy Duty</a><a href="epoxy-grout.html">Epoxy Grout System</a></div></div>
+      <div class="rv"><div class="fct">Company</div><div class="flk"><a href="about.html">About Us</a><a href="Tile-Adhesives-and-Grouts.html">All Products</a><a href="contact.html">Contact Us</a><a href="assets/files/cano88mmm.pdf" download="CANO-Crystal-Product-Brochure.pdf">Download Brochure</a><a href="privacy-policy.html">Privacy Policy</a></div></div>
+      <div class="rv"><div class="fct">Contact</div><div class="fci"><i class="fa fa-map-marker-alt"></i><span>Plot No 29, Sector 142, Noida, UP 201305</span></div><div class="fci"><i class="fa fa-phone"></i><a href="tel:+919520899699" style="color:rgba(255,255,255,.38);">+91 95208 99699</a></div><div class="fci"><i class="fa fa-envelope"></i><a href="mailto:Info@canocrystal.com" style="color:rgba(255,255,255,.38);">Info@canocrystal.com</a></div><div class="fci"><i class="fab fa-whatsapp" style="color:#25D366;"></i><a href="https://wa.me/919520899699" style="color:rgba(255,255,255,.38);">WhatsApp Us</a></div></div>
+    </div>
+    <div class="fbot"><p class="fcp">Copyright &copy; 2026 CANO Crystal Private Limited | All Rights Reserved</p><div class="fbl"><a href="about.html">About</a><a href="privacy-policy.html">Privacy Policy</a><a href="contact.html">Contact</a><a href="https://www.kanhaiyasuthar.com/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.15);">TechSpeeX</a></div></div>
+  </div>
+</footer>
+
+<div class="fabs">
+  <div class="fab fab-top" id="fabTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-arrow-up"></i></div>
+  <a class="fab fab-wa" href="https://wa.me/919520899699" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<script>
+/* CURSOR */
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function ac(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cd.style.left=mx+'px';cd.style.top=my+'px';cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(ac);})();
+document.querySelectorAll('a,button,.toc-item,.toc-back').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+});
+
+/* PRELOADER */
+let pct=0;const pN=document.getElementById('preN');
+const pt=setInterval(()=>{pct+=Math.random()*8+2;if(pct>=100){pct=100;clearInterval(pt);}pN.textContent=Math.floor(pct)+'%';},55);
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('pre').classList.add('out');},1400);});
+
+/* NAVBAR + READING BAR + FAB */
+const bar=document.getElementById('readingBar');
+window.addEventListener('scroll',()=>{
+  const scrolled=window.scrollY;
+  const total=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=(scrolled/total*100)+'%';
+  document.getElementById('nav').classList.toggle('stuck',scrolled>50);
+  document.getElementById('fabTop').classList.toggle('vis',scrolled>400);
+  highlightToc();
+});
+
+/* MOBILE MENU */
+function toggleMob(){document.getElementById('mobnav').classList.toggle('open');document.getElementById('ntog').classList.toggle('open');}
+
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const sibs=[...e.target.parentElement.querySelectorAll('.rv')];
+      e.target.style.transitionDelay=(sibs.indexOf(e.target)*.07)+'s';
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.06,rootMargin:'0px 0px -16px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* TOC scroll */
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el){
+    const offset=110;
+    const top=el.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top,behavior:'smooth'});
+  }
+}
+
+/* TOC active highlight on scroll */
+const sections=['s1','s2','s3','s4','s5','s6','s7','s8'];
+function highlightToc(){
+  let current='s1';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<=140) current=id;
+  });
+  document.querySelectorAll('.toc-item').forEach((item,i)=>{
+    item.classList.toggle('active',sections[i]===current);
+  });
+}
+
+/* Magnetic buttons */
+document.querySelectorAll('.btn-t,.btn-g,.nbtn').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    btn.style.transform=`translateY(-2px) translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.22}px)`;
+    btn.style.transition='transform .15s';
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='';btn.style.transition='transform .4s var(--spring)';});
+});
+</script>
+</body>
+</html>
